@@ -54,13 +54,34 @@ jobs:
           fi
           eval "kaggle $ARGS"
 
-      - name: Upload outputs as artifact
+      - name: Save results to the private data repo
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: kaggle-output
-          path: |
-            *
-            !.github
-          if-no-files-found: warn
-          retention-days: 14
+        env:
+          DATA_REPO: daffaroffi/kaggle-data
+          DATA_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          CMD: ${{ inputs.command }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DATA_TOKEN:-}" ]; then
+            echo "DATA_REPO_TOKEN is not set; skipping."
+            exit 0
+          fi
+          CMD="${CMD:-$(tr '\n' ' ' < jobs/current.txt)}"
+          STAGE="$(mktemp -d)"
+          mkdir -p "$STAGE/files"
+          tar --exclude=./.git --exclude=./.github -cf - . | tar -xf - -C "$STAGE/files"
+          git clone --depth 1 "https://x-access-token:${DATA_TOKEN}@github.com/${DATA_REPO}.git" "$STAGE/repo"
+          DEST="$STAGE/repo/runs/${GITHUB_RUN_NUMBER}"
+          mkdir -p "$DEST"
+          cp -a "$STAGE/files/." "$DEST/"
+          printf '%s\n' "$CMD" > "$DEST/command.txt"
+          cd "$STAGE/repo"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "Run ${GITHUB_RUN_NUMBER}"
+            git push
+          fi
