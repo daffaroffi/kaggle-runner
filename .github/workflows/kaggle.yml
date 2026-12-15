@@ -1,0 +1,68 @@
+name: Kaggle CLI
+
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: 'Argumen untuk kaggle CLI (tanpa kata "kaggle"), contoh: datasets list -s titanic'
+        required: true
+        type: string
+  push:
+    paths:
+      - 'jobs/current.txt'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-cli
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Kaggle CLI
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install kaggle
+
+      - name: Show version
+        run: kaggle --version
+
+      - name: Run kaggle command
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_ARGS: ${{ inputs.command }}
+        run: |
+          set -o pipefail
+          ARGS="$KAGGLE_ARGS"
+          if [ -z "$ARGS" ] && [ -f jobs/current.txt ]; then
+            ARGS="$(tr '\n' ' ' < jobs/current.txt)"
+          fi
+          echo "kaggle $ARGS"
+          if [ -z "$ARGS" ]; then
+            echo "No command given." >&2
+            exit 1
+          fi
+          eval "kaggle $ARGS"
+
+      - name: Upload outputs as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-output
+          path: |
+            *
+            !.github
+          if-no-files-found: warn
+          retention-days: 14
