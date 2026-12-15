@@ -22,6 +22,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,12 +38,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install kaggle
 
-      - name: Show version
-        run: kaggle --version
-
       - name: Run kaggle command
         env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_ARGS: ${{ inputs.command }}
         run: |
           set -o pipefail
