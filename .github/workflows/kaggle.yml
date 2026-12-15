@@ -59,6 +59,7 @@ jobs:
         env:
           DATA_REPO: daffaroffi/kaggle-data
           DATA_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          CMD: ${{ inputs.command }}
         run: |
           set -euo pipefail
           if [ -z "${DATA_TOKEN:-}" ]; then
