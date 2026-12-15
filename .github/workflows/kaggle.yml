@@ -41,7 +41,6 @@ jobs:
       - name: Run kaggle command
         env:
           KAGGLE_ARGS: ${{ inputs.command }}
-          CMD: ${{ inputs.command }}
         run: |
           set -o pipefail
           ARGS="$KAGGLE_ARGS"
@@ -53,7 +52,6 @@ jobs:
             echo "No command given." >&2
             exit 1
           fi
-          printf '%s\n' "$([ -n "$CMD" ] && echo "$CMD" || tr '\n' ' ' < jobs/current.txt)" > jobs/last_command.txt
           eval "kaggle $ARGS"
 
       - name: Save results to the private data repo
@@ -61,7 +59,6 @@ jobs:
         env:
           DATA_REPO: daffaroffi/kaggle-data
           DATA_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
-          CMD: ${{ inputs.command }}
         run: |
           set -euo pipefail
           if [ -z "${DATA_TOKEN:-}" ]; then
