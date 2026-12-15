@@ -52,7 +52,11 @@ jobs:
             echo "No command given." >&2
             exit 1
           fi
-          eval "kaggle $ARGS"
+          case "$ARGS" in
+            kaggle*) ;;
+            *) ARGS="kaggle $ARGS" ;;
+          esac
+          eval "$ARGS"
 
       - name: Save results to the private data repo
         if: always()
