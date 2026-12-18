@@ -1,1 +1,1 @@
-kaggle kernels output daffasventure/tts-bench-4-models -p out
+kaggle quota -v || kaggle quota || kaggle quota --help || true
