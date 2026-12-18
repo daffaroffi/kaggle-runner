@@ -1,1 +1,1 @@
-kaggle quota -v || kaggle quota || kaggle quota --help || true
+(kaggle quota -v || kaggle quota || kaggle quota --help) 2>&1 | tee st.txt
