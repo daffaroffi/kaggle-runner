@@ -1,1 +1,1 @@
-kaggle kernels output daffasventure/tts-bench-4-models -p out
+kaggle --version > /dev/null && rm -rf /tmp/kd && git clone --depth 1 https://x-access-token:$DATA_TOKEN@github.com/$DATA_REPO.git /tmp/kd && python3 -c "import ast,os;s=open('/tmp/kd/kernels/tts-bench-4-models/tts-bench-4-models.py').read();t=ast.parse(s);d=next(ast.literal_eval(n.value) for n in t.body if isinstance(n,ast.Assign) and getattr(n.targets[0],'id','')=='SCRIPTS_SRC');os.makedirs('scripts-dump',exist_ok=True);[open('scripts-dump/'+k,'w').write(v) for k,v in d.items()];print('wrote',sorted(d))"
