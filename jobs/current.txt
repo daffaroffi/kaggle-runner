@@ -1,1 +1,1 @@
-kaggle kernels status daffasventure/tts-bench-4-models | tee st.txt && date -u >> st.txt
+kaggle --version > /dev/null && rm -rf /tmp/kd && git clone --depth 1 https://x-access-token:$DATA_TOKEN@github.com/$DATA_REPO.git /tmp/kd && cp -r /tmp/kd/kernels/tts-bench-4-models ./tts-bench-4-models && kaggle kernels push -p tts-bench-4-models
