@@ -1,1 +1,1 @@
-kaggle quota 2>&1 | tee st.txt || kaggle quota --help 2>&1 | tee st.txt || true
+kernels status daffasventure/tts-bench-4-models
