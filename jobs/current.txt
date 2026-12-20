@@ -1,1 +1,1 @@
-kernels push -p kernel/pawpularity-attention
+kernels push -p ./kernel/pawpularity-attention
