@@ -1,1 +1,1 @@
-kernels status daffasventure/pawpularity-attention
+kernels output daffasventure/pawpularity-attention -p out/paw
