@@ -1,1 +1,1 @@
-kaggle kernels output daffasventure/urgency-needs -p out/urg
+kaggle kernels status daffasventure/image-3d-bench && kaggle kernels output daffasventure/image-3d-bench -p out
