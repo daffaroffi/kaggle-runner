@@ -1,1 +1,1 @@
-kaggle kernels push -p ./kernel/solicitation-targeting
+kaggle kernels output daffasventure/solicitation-targeting -p out/targ
