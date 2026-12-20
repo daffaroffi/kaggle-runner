@@ -1,0 +1,444 @@
+{
+ "source": "PetFinder.my Adoption Prediction starter dataset (14,993 profiles)",
+ "target": "AdoptionSpeed 0-4; 4 = no adoption after 100 days (long-stayer)",
+ "features": [
+  "age_months",
+  "fee",
+  "quantity",
+  "is_dog",
+  "desc_len",
+  "desc_words",
+  "vaccinated",
+  "dewormed",
+  "sterilized",
+  "health_needs_care",
+  "state_Melaka",
+  "state_Kedah",
+  "state_Selangor",
+  "state_Pulau Pinang",
+  "state_Perak",
+  "state_Negeri Sembilan",
+  "state_Pahang",
+  "state_Johor",
+  "state_Sarawak",
+  "state_Sabah",
+  "state_Terengganu",
+  "state_Kelantan",
+  "state_Perlis",
+  "state_Kuala Lumpur",
+  "state_Labuan"
+ ],
+ "state_labels": {
+  "41336": "Johor",
+  "41325": "Kedah",
+  "41367": "Kelantan",
+  "41401": "Kuala Lumpur",
+  "41415": "Labuan",
+  "41324": "Melaka",
+  "41332": "Negeri Sembilan",
+  "41335": "Pahang",
+  "41330": "Perak",
+  "41380": "Perlis",
+  "41327": "Pulau Pinang",
+  "41345": "Sabah",
+  "41342": "Sarawak",
+  "41326": "Selangor",
+  "41361": "Terengganu"
+ },
+ "cumulative": [
+  {
+   "threshold": 1,
+   "intercept": 2.983855,
+   "coef": {
+    "age_months": -0.00318,
+    "fee": -0.000398,
+    "quantity": 0.123221,
+    "is_dog": 0.52315,
+    "desc_len": 0.003785,
+    "desc_words": -0.018433,
+    "vaccinated": -0.112369,
+    "dewormed": 0.251074,
+    "sterilized": 0.234634,
+    "health_needs_care": -0.172009,
+    "state_Melaka": -0.020256,
+    "state_Kedah": 0.063694,
+    "state_Selangor": -0.091641,
+    "state_Pulau Pinang": 0.743126,
+    "state_Perak": 0.889551,
+    "state_Negeri Sembilan": 0.403781,
+    "state_Pahang": -0.132088,
+    "state_Johor": -0.515482,
+    "state_Sarawak": -0.17921,
+    "state_Sabah": -0.056812,
+    "state_Terengganu": 0.33368,
+    "state_Kelantan": -0.50043,
+    "state_Perlis": 0.0,
+    "state_Kuala Lumpur": -0.062359,
+    "state_Labuan": 0.023996
+   }
+  },
+  {
+   "threshold": 2,
+   "intercept": 0.692805,
+   "coef": {
+    "age_months": 0.000967,
+    "fee": -0.00052,
+    "quantity": 0.127725,
+    "is_dog": 0.361194,
+    "desc_len": 0.001213,
+    "desc_words": -0.006533,
+    "vaccinated": 0.176488,
+    "dewormed": 0.063412,
+    "sterilized": 0.6673,
+    "health_needs_care": 0.218251,
+    "state_Melaka": 0.326415,
+    "state_Kedah": 0.487505,
+    "state_Selangor": -0.168057,
+    "state_Pulau Pinang": 0.389069,
+    "state_Perak": 0.525851,
+    "state_Negeri Sembilan": 0.308166,
+    "state_Pahang": -0.58571,
+    "state_Johor": -0.309855,
+    "state_Sarawak": 0.197472,
+    "state_Sabah": -0.25775,
+    "state_Terengganu": -0.252416,
+    "state_Kelantan": -0.204458,
+    "state_Perlis": 0.0,
+    "state_Kuala Lumpur": -0.117469,
+    "state_Labuan": 0.088282
+   }
+  },
+  {
+   "threshold": 3,
+   "intercept": -0.215776,
+   "coef": {
+    "age_months": 0.003933,
+    "fee": -0.000544,
+    "quantity": 0.106707,
+    "is_dog": 0.257231,
+    "desc_len": -0.000486,
+    "desc_words": 0.002143,
+    "vaccinated": 0.265446,
+    "dewormed": -0.100715,
+    "sterilized": 0.690064,
+    "health_needs_care": 0.3483,
+    "state_Melaka": 0.403462,
+    "state_Kedah": -0.001612,
+    "state_Selangor": -0.388335,
+    "state_Pulau Pinang": 0.084797,
+    "state_Perak": 0.073309,
+    "state_Negeri Sembilan": 0.04522,
+    "state_Pahang": -0.315466,
+    "state_Johor": -0.458381,
+    "state_Sarawak": 0.628747,
+    "state_Sabah": -0.033081,
+    "state_Terengganu": 0.230774,
+    "state_Kelantan": -0.135227,
+    "state_Perlis": 0.0,
+    "state_Kuala Lumpur": -0.270846,
+    "state_Labuan": 0.011857
+   }
+  },
+  {
+   "threshold": 4,
+   "intercept": -0.865928,
+   "coef": {
+    "age_months": 0.006816,
+    "fee": -0.000109,
+    "quantity": 0.130242,
+    "is_dog": 0.099025,
+    "desc_len": -0.003114,
+    "desc_words": 0.014736,
+    "vaccinated": 0.293778,
+    "dewormed": -0.321542,
+    "sterilized": 0.784364,
+    "health_needs_care": 0.412086,
+    "state_Melaka": 0.795306,
+    "state_Kedah": -0.093649,
+    "state_Selangor": -0.603293,
+    "state_Pulau Pinang": -0.05433,
+    "state_Perak": -0.243556,
+    "state_Negeri Sembilan": 0.140673,
+    "state_Pahang": -0.325982,
+    "state_Johor": -0.569371,
+    "state_Sarawak": 0.727359,
+    "state_Sabah": -0.062722,
+    "state_Terengganu": 0.027307,
+    "state_Kelantan": 0.141002,
+    "state_Perlis": 0.0,
+    "state_Kuala Lumpur": -0.283501,
+    "state_Labuan": -0.079488
+   }
+  }
+ ],
+ "long_stayer_threshold": 0.5,
+ "cost_table": {
+  "food": {
+   "unit": "week",
+   "cat": [
+    10.0,
+    20.0
+   ],
+   "dog": [
+    12.0,
+    70.0
+   ],
+   "source": "dry food, RinggitPlus 2026"
+  },
+  "essentials": {
+   "unit": "week",
+   "cat": [
+    5.0,
+    15.0
+   ],
+   "dog": [
+    6.0,
+    18.0
+   ],
+   "source": "litter and deworming, RinggitPlus 2026; dogs assumed (bowls, bedding)"
+  },
+  "medical": {
+   "unit": "one-off",
+   "cat": [
+    35.0,
+    300.0
+   ],
+   "dog": [
+    50.0,
+    400.0
+   ],
+   "source": "spay/neuter and vet care, Oyen 2026, PetCare 2026, BERNAMA"
+  }
+ },
+ "age_factor": {
+  "young": 0.85,
+  "adult": 1.0,
+  "senior": 1.2
+ },
+ "condition_factor": {
+  "healthy": 1.0,
+  "sick": 1.6,
+  "special": 1.35
+ },
+ "price_sensitivity": {
+  "low": 0.7,
+  "high": 1.3
+ },
+ "state_need": [
+  {
+   "state_id": 41326,
+   "cat": 3821,
+   "dog": 4893,
+   "state_name": "Selangor",
+   "week_lo_rm": 96926.0,
+   "week_hi_rm": 418930.0,
+   "week_mid_rm": 257928.0
+  },
+  {
+   "state_id": 41401,
+   "cat": 2158,
+   "dog": 1687,
+   "state_name": "Kuala Lumpur",
+   "week_lo_rm": 41824.0,
+   "week_hi_rm": 161250.0,
+   "week_mid_rm": 101537.0
+  },
+  {
+   "state_id": 41327,
+   "cat": 232,
+   "dog": 611,
+   "state_name": "Pulau Pinang",
+   "week_lo_rm": 9652.0,
+   "week_hi_rm": 47410.0,
+   "week_mid_rm": 28531.0
+  },
+  {
+   "state_id": 41336,
+   "cat": 229,
+   "dog": 278,
+   "state_name": "Johor",
+   "week_lo_rm": 5626.0,
+   "week_hi_rm": 24040.0,
+   "week_mid_rm": 14833.0
+  },
+  {
+   "state_id": 41330,
+   "cat": 92,
+   "dog": 328,
+   "state_name": "Perak",
+   "week_lo_rm": 4856.0,
+   "week_hi_rm": 24800.0,
+   "week_mid_rm": 14828.0
+  },
+  {
+   "state_id": 41332,
+   "cat": 111,
+   "dog": 142,
+   "state_name": "Negeri Sembilan",
+   "week_lo_rm": 2814.0,
+   "week_hi_rm": 12160.0,
+   "week_mid_rm": 7487.0
+  },
+  {
+   "state_id": 41324,
+   "cat": 50,
+   "dog": 87,
+   "state_name": "Melaka",
+   "week_lo_rm": 1544.0,
+   "week_hi_rm": 7090.0,
+   "week_mid_rm": 4317.0
+  },
+  {
+   "state_id": 41325,
+   "cat": 53,
+   "dog": 57,
+   "state_name": "Kedah",
+   "week_lo_rm": 1214.0,
+   "week_hi_rm": 5050.0,
+   "week_mid_rm": 3132.0
+  },
+  {
+   "state_id": 41335,
+   "cat": 51,
+   "dog": 34,
+   "state_name": "Pahang",
+   "week_lo_rm": 918.0,
+   "week_hi_rm": 3400.0,
+   "week_mid_rm": 2159.0
+  },
+  {
+   "state_id": 41361,
+   "cat": 23,
+   "dog": 3,
+   "state_name": "Terengganu",
+   "week_lo_rm": 266.0,
+   "week_hi_rm": 670.0,
+   "week_mid_rm": 468.0
+  },
+  {
+   "state_id": 41345,
+   "cat": 17,
+   "dog": 5,
+   "state_name": "Sabah",
+   "week_lo_rm": 230.0,
+   "week_hi_rm": 690.0,
+   "week_mid_rm": 460.0
+  },
+  {
+   "state_id": 41367,
+   "cat": 12,
+   "dog": 3,
+   "state_name": "Kelantan",
+   "week_lo_rm": 156.0,
+   "week_hi_rm": 450.0,
+   "week_mid_rm": 303.0
+  },
+  {
+   "state_id": 41342,
+   "cat": 11,
+   "dog": 2,
+   "state_name": "Sarawak",
+   "week_lo_rm": 134.0,
+   "week_hi_rm": 360.0,
+   "week_mid_rm": 247.0
+  },
+  {
+   "state_id": 41415,
+   "cat": 1,
+   "dog": 2,
+   "state_name": "Labuan",
+   "week_lo_rm": 34.0,
+   "week_hi_rm": 160.0,
+   "week_mid_rm": 97.0
+  }
+ ],
+ "metrics": {
+  "rows": 14993,
+  "oof_qwk": 0.1979,
+  "majority_baseline_qwk": 0.0,
+  "long_stayer_recall": 0.554,
+  "recall_per_class": [
+   0.0,
+   0.1867,
+   0.5076,
+   0.0322,
+   0.554
+  ],
+  "true_counts": [
+   410,
+   3090,
+   4037,
+   3259,
+   4197
+  ],
+  "predicted_counts": [
+   0,
+   1909,
+   6753,
+   363,
+   5968
+  ],
+  "long_stayer_calibration": [
+   {
+    "index": 0,
+    "n": 1500,
+    "predicted": 0.1454040177,
+    "observed": 0.1273333333
+   },
+   {
+    "index": 1,
+    "n": 1499,
+    "predicted": 0.187116986,
+    "observed": 0.1814543029
+   },
+   {
+    "index": 2,
+    "n": 1499,
+    "predicted": 0.2054224554,
+    "observed": 0.1927951968
+   },
+   {
+    "index": 3,
+    "n": 1499,
+    "predicted": 0.2182132352,
+    "observed": 0.2181454303
+   },
+   {
+    "index": 4,
+    "n": 1500,
+    "predicted": 0.2365452263,
+    "observed": 0.2373333333
+   },
+   {
+    "index": 5,
+    "n": 1499,
+    "predicted": 0.2646966251,
+    "observed": 0.2861907939
+   },
+   {
+    "index": 6,
+    "n": 1499,
+    "predicted": 0.2953901767,
+    "observed": 0.31754503
+   },
+   {
+    "index": 7,
+    "n": 1499,
+    "predicted": 0.34138524,
+    "observed": 0.3462308205
+   },
+   {
+    "index": 8,
+    "n": 1499,
+    "predicted": 0.397722712,
+    "observed": 0.422281521
+   },
+   {
+    "index": 9,
+    "n": 1500,
+    "predicted": 0.5085207406,
+    "observed": 0.47
+   }
+  ]
+ }
+}
