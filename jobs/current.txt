@@ -1,1 +1,1 @@
-kaggle kernels push -p kernel/urgency-needs
+kaggle kernels output daffasventure/urgency-needs -p out/urg
