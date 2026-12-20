@@ -1,1 +1,1 @@
-kernels push -p ./kernel/pawpularity-attention
+kernels status daffasventure/pawpularity-attention
