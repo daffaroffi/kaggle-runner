@@ -1,0 +1,226 @@
+{
+ "simulated": true,
+ "note": "All donors, asks and gifts are synthetic (see the notebook DGP). Not real PetFinder.my data.",
+ "solicitation_cost_rm": 0.5,
+ "rec_buckets": [
+  0,
+  3,
+  10,
+  21,
+  45
+ ],
+ "amount_floor_rm": 15.0,
+ "features": [
+  "log_donations",
+  "log_mean_amount",
+  "new_donor",
+  "never_gave_asked",
+  "rec_0_3",
+  "rec_4_10",
+  "rec_11_21",
+  "rec_22_45",
+  "rec_46_plus",
+  "ask_ratio",
+  "attention",
+  "days_left_norm",
+  "asked_before",
+  "log_days_since_ask"
+ ],
+ "amount_features": [
+  "log_mean_amount",
+  "log_ask",
+  "attention",
+  "new_donor"
+ ],
+ "give": {
+  "intercept": -1.531652,
+  "coef": {
+   "log_donations": 0.304422,
+   "log_mean_amount": 0.049035,
+   "new_donor": 1.413891,
+   "never_gave_asked": -0.316608,
+   "rec_0_3": -0.878002,
+   "rec_4_10": -0.050566,
+   "rec_11_21": 1.131916,
+   "rec_22_45": 0.221797,
+   "rec_46_plus": -1.859,
+   "ask_ratio": -0.638407,
+   "attention": 2.209031,
+   "days_left_norm": -0.209782,
+   "asked_before": -1.750464,
+   "log_days_since_ask": 0.543256
+  }
+ },
+ "amount": {
+  "intercept": -0.144952,
+  "coef": {
+   "log_mean_amount": 0.068511,
+   "log_ask": 0.975923,
+   "attention": 0.021415,
+   "new_donor": 0.199537
+  }
+ },
+ "metrics": {
+  "time_split": {
+   "train_days": [
+    1,
+    120
+   ],
+   "holdout_days": [
+    128,
+    180
+   ],
+   "train_rows": 2805,
+   "holdout_rows": 1270,
+   "brier": 0.104,
+   "auc": 0.8186,
+   "amount_mae_rm": 3.05
+  },
+  "decision": [
+   {
+    "policy": "model queue (expected net value, past asked non-givers skipped)",
+    "asks": 600,
+    "raised_rm": 2569.81,
+    "cost_rm": 300.0,
+    "net_rm": 2269.81,
+    "net_rm_per_1000_asks": 3783.02,
+    "response_rate": 0.205
+   },
+   {
+    "policy": "recency heuristic (most recent givers first)",
+    "asks": 600,
+    "raised_rm": 2445.98,
+    "cost_rm": 300.0,
+    "net_rm": 2145.98,
+    "net_rm_per_1000_asks": 3576.63,
+    "response_rate": 0.2
+   },
+   {
+    "policy": "ask everyone (random order)",
+    "asks": 600,
+    "raised_rm": 1912.1,
+    "cost_rm": 300.0,
+    "net_rm": 1612.1,
+    "net_rm_per_1000_asks": 2686.83,
+    "response_rate": 0.16
+   }
+  ],
+  "sensitivity": [
+   {
+    "dgp": "A base: 14-day cooldown, fatigue, attention weight 0.6, generosity sd 0.35",
+    "gifts_per_donor_year": 3.14,
+    "model_net_per_1000": 3783.02,
+    "recency_net_per_1000": 3576.63,
+    "ask_everyone_net_per_1000": 2686.83,
+    "model_gain_vs_recency": 206.39
+   },
+   {
+    "dgp": "B no cooldown: a gift any time works",
+    "gifts_per_donor_year": 5.03,
+    "model_net_per_1000": 11670.68,
+    "recency_net_per_1000": 7739.43,
+    "ask_everyone_net_per_1000": 7866.77,
+    "model_gain_vs_recency": 3931.25
+   },
+   {
+    "dgp": "C attention-heavy: attention weight 1.0, generosity sd 0.2",
+    "gifts_per_donor_year": 3.23,
+    "model_net_per_1000": 3214.45,
+    "recency_net_per_1000": 3198.72,
+    "ask_everyone_net_per_1000": 2247.67,
+    "model_gain_vs_recency": 15.73
+   },
+   {
+    "dgp": "D recency-only: attention weight 0.05, no fatigue, generosity sd 0.1",
+    "gifts_per_donor_year": 3.53,
+    "model_net_per_1000": 4428.95,
+    "recency_net_per_1000": 4613.58,
+    "ask_everyone_net_per_1000": 3030.68,
+    "model_gain_vs_recency": -184.63
+   }
+  ],
+  "reliability_bins": [
+   {
+    "index": 0,
+    "n": 127,
+    "predicted": 0.0188244747,
+    "observed": 0.0393700787,
+    "gap": 0.0205456041
+   },
+   {
+    "index": 1,
+    "n": 127,
+    "predicted": 0.0357310627,
+    "observed": 0.0708661417,
+    "gap": 0.0351350791
+   },
+   {
+    "index": 2,
+    "n": 127,
+    "predicted": 0.0505998114,
+    "observed": 0.0551181102,
+    "gap": 0.0045182988
+   },
+   {
+    "index": 3,
+    "n": 127,
+    "predicted": 0.0667477505,
+    "observed": 0.0472440945,
+    "gap": 0.019503656
+   },
+   {
+    "index": 4,
+    "n": 127,
+    "predicted": 0.0879241213,
+    "observed": 0.0157480315,
+    "gap": 0.0721760898
+   },
+   {
+    "index": 5,
+    "n": 127,
+    "predicted": 0.1148972732,
+    "observed": 0.0393700787,
+    "gap": 0.0755271945
+   },
+   {
+    "index": 6,
+    "n": 127,
+    "predicted": 0.162994154,
+    "observed": 0.062992126,
+    "gap": 0.100002028
+   },
+   {
+    "index": 7,
+    "n": 127,
+    "predicted": 0.2766102024,
+    "observed": 0.3149606299,
+    "gap": 0.0383504275
+   },
+   {
+    "index": 8,
+    "n": 127,
+    "predicted": 0.4358111809,
+    "observed": 0.4251968504,
+    "gap": 0.0106143305
+   },
+   {
+    "index": 9,
+    "n": 127,
+    "predicted": 0.6242339458,
+    "observed": 0.5748031496,
+    "gap": 0.0494307962
+   }
+  ],
+  "dgp": {
+   "donors": 800,
+   "days": 180,
+   "ask_rate_per_donor_per_day": 0.03,
+   "gifts_per_donor_year": 3.14
+  },
+  "public_benchmark_anchor": {
+   "gifts_per_donor_year": 2.49,
+   "avg_gift_usd": 99.89,
+   "recent_retention": 0.35
+  }
+ }
+}
