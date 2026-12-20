@@ -64,9 +64,9 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          find out -name '*.onnx' -type f 2>/dev/null | head -5 > /tmp/onnx.txt || true
+          find out \( -name '*.onnx' -o -name 'targeting.json' \) -type f 2>/dev/null | head -5 > /tmp/onnx.txt || true
           if [ ! -s /tmp/onnx.txt ]; then
-            echo "No .onnx file under out/."
+            echo "No .onnx or targeting.json file under out/."
             exit 0
           fi
           git config user.name "github-actions[bot]"
