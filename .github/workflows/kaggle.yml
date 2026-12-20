@@ -12,7 +12,7 @@ on:
       - 'jobs/current.txt'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: kaggle-cli
@@ -59,6 +59,30 @@ jobs:
             *) ARGS="kaggle $ARGS" ;;
           esac
           eval "$ARGS"
+
+      - name: Save exported model to the repo
+        if: always()
+        run: |
+          set -euo pipefail
+          find out -name '*.onnx' -type f 2>/dev/null | head -5 > /tmp/onnx.txt || true
+          if [ ! -s /tmp/onnx.txt ]; then
+            echo "No .onnx file under out/."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p models
+          while read -r f; do
+            cp "$f" "models/$(basename "$f")"
+            echo "saved models/$(basename "$f")"
+          done < /tmp/onnx.txt
+          git add models
+          if git diff --cached --quiet; then
+            echo "Nothing new in models/."
+          else
+            git commit -m "Save exported model from run ${GITHUB_RUN_NUMBER}"
+            git push
+          fi
 
       - name: Save results to the private data repo
         if: always()

@@ -1,1 +1,1 @@
-kernels output daffasventure/tts-bench-4-models -p out
+kernels push -p kernel/pawpularity-attention

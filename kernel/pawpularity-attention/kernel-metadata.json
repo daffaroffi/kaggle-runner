@@ -1,0 +1,13 @@
+{
+  "id": "daffaroffi/pawpularity-attention",
+  "title": "PetFinder Pawpularity Attention Model",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": ["petfinder-pawpularity-score"],
+  "kernel_sources": []
+}
