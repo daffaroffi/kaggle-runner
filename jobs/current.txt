@@ -1,2 +1,2 @@
-kernels status daffasventure/tts-bench-4-models # vox rerun check 5
+kernels status daffasventure/tts-bench-4-models # vox rerun check 6
 
