@@ -1,1 +1,1 @@
-date -u && kaggle kernels status daffasventure/image-3d-bench && kaggle kernels output daffasventure/image-3d-bench -p out
+kaggle kernels status daffasventure/image-3d-bench && kaggle kernels output daffasventure/image-3d-bench -p out
